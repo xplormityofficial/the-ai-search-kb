@@ -29,6 +29,11 @@
   .dot{width:10px;height:10px;border-radius:50%}
   #hint{position:absolute;right:12px;bottom:12px;color:var(--dim);font-size:11px;background:rgba(22,27,34,.92);padding:6px 10px;border-radius:6px;border:1px solid var(--border)}
   #stats{color:var(--dim);font-size:12px;white-space:nowrap}
+  #tagbar{background:var(--panel);border-bottom:1px solid var(--border);padding:6px 16px;display:flex;align-items:center;gap:8px}
+  #tagbar .taglabel{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);white-space:nowrap}
+  #tagwrap{flex:1;display:flex;flex-wrap:wrap;gap:4px;max-height:76px;overflow-y:auto;min-width:0}
+  #tagwrap.collapsed{max-height:0;overflow:hidden;padding:0}
+  #tagtoggle{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:12px;white-space:nowrap}
   @media(max-width:800px){#sidebar{position:absolute;right:0;top:0;bottom:0;z-index:5;transform:translateX(100%);transition:transform .2s}#sidebar.open{transform:none}}
 </style>
 <header>
@@ -43,6 +48,11 @@
   <span id="stats"></span>
   <button id="isobtn" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:7px 12px;cursor:pointer;font-size:13px" title="Show only the selected node and its neighbors">Isolate: off</button>
 </header>
+<div id="tagbar">
+  <span class="taglabel">Newest tools</span>
+  <div id="tagwrap"></div>
+  <button id="tagtoggle" title="Show/hide the tool tags">Hide tags</button>
+</div>
 <main>
   <div id="graphwrap">
     <canvas id="canvas"></canvas>
@@ -50,10 +60,8 @@
     <div id="hint">drag nodes · scroll zoom · drag bg pan · click node · gold ring = new in last 60 days</div>
   </div>
   <aside id="sidebar">
-    <h2>Newest tools &amp; models (last 60 days)</h2>
-    <div id="newest"></div>
     <h2>Selected tool</h2>
-    <div id="sel-info" class="vmeta">Click a node…</div>
+    <div id="sel-info" class="vmeta">Click a node or a tag above…</div>
     <h2>Videos (<span id="vcount">0</span>)</h2>
     <div id="videos"></div>
   </aside>
@@ -311,13 +319,18 @@ function renderNewest(){
   if(mode==='recent') list.sort((a,b)=>(b.last_seen||'').localeCompare(a.last_seen||'')||b.mentions-a.mentions);
   else list.sort((a,b)=>b.mentions-a.mentions);
   list=list.slice(0,80);
-  document.getElementById('newest').innerHTML=list.map(n=>
+  document.getElementById('tagwrap').innerHTML=list.map(n=>
     '<span class="tlink hot" data-id="'+esc(n.id)+'" title="'+n.mentions+' videos · latest '+fmtDate(n.last_seen)+'">'+esc(n.label)+'</span>'
   ).join('')||'<span class="vmeta">none found</span>';
-  document.querySelectorAll('#newest .tlink').forEach(el=>{
+  document.querySelectorAll('#tagwrap .tlink').forEach(el=>{
     el.onclick=()=>{const n=byId.get(el.dataset.id);if(n){selected=n;setIsolated(n);}};
   });
 }
+document.getElementById('tagtoggle').onclick=()=>{
+  const w=document.getElementById('tagwrap');
+  w.classList.toggle('collapsed');
+  document.getElementById('tagtoggle').textContent=w.classList.contains('collapsed')?'Show tags':'Hide tags';
+};
 
 document.getElementById('legend').innerHTML=catList.map(c=>
   '<div><span class="dot" style="background:'+(CATCOLOR[c]||'#8b949e')+'"></span>'+esc(c)+'</div>').join('')+
