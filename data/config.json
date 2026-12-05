@@ -1,0 +1,24 @@
+{
+  "_comment": "AI Search KB pipeline state. Updated automatically by tools/update_config.py. Edit 'notes' or add keys; scripts preserve unknown keys.",
+  "channel": "https://www.youtube.com/@theAIsearch/videos",
+  "channel_name": "AI Search",
+  "last_scrape": "2026-12-05",
+  "videos_total": 443,
+  "videos_with_captions": 477,
+  "extraction": {
+    "last_run": "2026-12-05",
+    "records": 443,
+    "errors": 0
+  },
+  "builds": {
+    "vector_index": "2026-12-05",
+    "fts_index": "2026-12-05",
+    "graph": "2026-12-05",
+    "viewer": "2026-12-05"
+  },
+  "github": {
+    "repo": "https://github.com/xplormityofficial/the-ai-search-kb",
+    "pages": "https://xplormityofficial.github.io/the-ai-search-kb/"
+  },
+  "notes": ""
+}
