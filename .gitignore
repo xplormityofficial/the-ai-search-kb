@@ -1,0 +1,7 @@
+# large raw assets stay out of git by default
+data/captions/
+*.srt
+vector_db/
+__pycache__/
+*.pyc
+*.log
